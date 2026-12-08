@@ -6,6 +6,9 @@ title, and writes two files:
 
   files/citations.json          what the website reads
   files/citations_history.json  dated snapshots, used for the 6-month change
+                                and, when Scholar gives no per-year figures,
+                                for the "this year" count (needs a snapshot
+                                dated close to 1 January)
 
 Run from the repository root:  python scripts/update_citations.py
 If Google Scholar refuses the request, the script exits with an error and
@@ -26,7 +29,7 @@ PAPERS = {
 }
 
 RECENT_DAYS = 180       # window for the "recent" change
-MIN_HISTORY_DAYS = 150  # no "recent" number until history is at least this long
+TOLERANCE_DAYS = 30     # a snapshot must be this close to the date being compared
 KEEP_DAYS = 400         # drop snapshots older than this
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,15 +68,18 @@ def fetch_from_scholar():
     return result
 
 
-def recent_change(history, key, cites_now, today):
-    """Citations gained since the snapshot closest to RECENT_DAYS ago."""
-    dated = sorted((dt.date.fromisoformat(d), snap) for d, snap in history.items()
-                   if key in snap)
-    if not dated or (today - dated[0][0]).days < MIN_HISTORY_DAYS:
+def gained_since(history, key, cites_now, target):
+    """Citations gained since the snapshot closest to the date `target`.
+
+    Returns None when no snapshot lies within TOLERANCE_DAYS of that date.
+    """
+    dated = [(dt.date.fromisoformat(d), snap[key]) for d, snap in history.items()
+             if key in snap]
+    near = [(abs((d - target).days), n) for d, n in dated
+            if abs((d - target).days) <= TOLERANCE_DAYS]
+    if not near:
         return None
-    target = today - dt.timedelta(days=RECENT_DAYS)
-    _, snap = min(dated, key=lambda x: abs((x[0] - target).days))
-    return max(0, cites_now - snap[key])
+    return max(0, cites_now - min(near)[1])
 
 
 def main():
@@ -92,10 +98,14 @@ def main():
 
     papers = {}
     for key, values in current.items():
+        this_year = values["this_year"]
+        if this_year is None:  # Scholar gave no per-year data: use the 1 January snapshot
+            this_year = gained_since(history, key, values["cites"], dt.date(today.year, 1, 1))
         papers[key] = {
             "cites": values["cites"],
-            "this_year": values["this_year"],
-            "recent": recent_change(history, key, values["cites"], today),
+            "this_year": this_year,
+            "recent": gained_since(history, key, values["cites"],
+                                   today - dt.timedelta(days=RECENT_DAYS)),
         }
 
     OUT.parent.mkdir(exist_ok=True)
