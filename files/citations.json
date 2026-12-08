@@ -3,17 +3,17 @@
   "papers": {
     "reho": {
       "cites": 6,
-      "this_year": null,
+      "this_year": 3,
       "recent": null
     },
     "jebo": {
       "cites": 754,
-      "this_year": null,
+      "this_year": 351,
       "recent": null
     },
     "rp": {
       "cites": 736,
-      "this_year": null,
+      "this_year": 282,
       "recent": null
     }
   }
