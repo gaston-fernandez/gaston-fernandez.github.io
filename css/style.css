@@ -109,7 +109,6 @@ th {
 
 .subheading {
   font-weight: normal;
-  font-family: Open Sans;
   font-size: 1rem;
 }
 
@@ -124,7 +123,6 @@ th {
 
 
 span.d-block {
-  font-family: Manrope;
   font-weight: normal;
   position: relative;
   display: flex;
