@@ -1,5 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap');
+
 body {
-  font-family: Optima, Candara, Calibri, Arial, sans-serif;
+  font-family: 'Lato', Arial, sans-serif;
 }
 code {
   font-family: "Lucida Console", Monaco, monospace;
