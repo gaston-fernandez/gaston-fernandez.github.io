@@ -1,0 +1,20 @@
+{
+  "updated": "2026-12-08",
+  "papers": {
+    "reho": {
+      "cites": 6,
+      "this_year": null,
+      "recent": null
+    },
+    "jebo": {
+      "cites": 754,
+      "this_year": null,
+      "recent": null
+    },
+    "rp": {
+      "cites": 736,
+      "this_year": null,
+      "recent": null
+    }
+  }
+}
