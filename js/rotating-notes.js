@@ -10,10 +10,8 @@
 
 const PHRASES = {
   published: [
-    "cited {cites} times",
     "{cites} citations and counting",
-    "{year} citations so far this year",
-    "+{recent} citations in the last six months",
+    "+{year} citations this year",
     "still being read",
   ],
   submitted: ["under review", "waiting on the referees"],
