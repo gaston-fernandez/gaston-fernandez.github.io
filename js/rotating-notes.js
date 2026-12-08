@@ -15,6 +15,7 @@ const PHRASES = {
     "still being read",
   ],
   submitted: ["under review", "waiting on the referees"],
+  revising:  ["one more revision", "almost there"], 
   wip: ["work in progress", "running estimations"],
 };
 
