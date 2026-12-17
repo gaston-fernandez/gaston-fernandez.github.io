@@ -10,12 +10,12 @@
 
 const PHRASES = {
   published: [
-    "{cites} citations and counting",
-    "+{year} citations this year",
-    "still being read",
+    "{cites} citations so far",
+    "+{year} new citations this year",
+    "getting recent reads",
   ],
-  submitted: ["under review", "waiting on the referees"],
-  revising:  ["one more revision", "almost there"], 
+  submitted: ["under review", "waiting on the referees", "fingers crossed"],
+  revising:  ["one more revision", "almost there", "last push"], 
   wip: ["work in progress", "running estimations"],
 };
 
